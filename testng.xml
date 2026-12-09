@@ -1,0 +1,17 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Suite" >
+    <listeners>
+        <listener class-name="org.ecommerce.listener.TestListener"/>
+        <listener class-name="org.ecommerce.listener.RetryTransformer"/>
+    </listeners>
+    <test name="Login Tests" parallel="methods" thread-count="3">
+        <classes>
+            <class name="org.ecommerce.tests.LoginTest"/>
+        </classes>
+    </test>
+    <test name="E2E checkout Tests">
+        <classes>
+            <class name="org.ecommerce.tests.E2ECheckOutTest"/>
+        </classes>
+    </test>
+</suite>
