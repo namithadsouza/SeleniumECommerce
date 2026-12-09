@@ -3,7 +3,9 @@ package org.ecommerce.driver;
 import org.ecommerce.config.ConfigReader;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.edge.EdgeOptions;
 
 public final class DriverFactory {
 
@@ -17,10 +19,12 @@ public final class DriverFactory {
 
         switch (browser) {
             case "chrome":
-                driver = new ChromeDriver();
+                ChromeOptions options= resolveChromeOptions();
+                driver = new ChromeDriver(options);
                 break;
             case "edge":
-                driver = new EdgeDriver();
+                EdgeOptions edgeOptions = resolveEdgeOptions();
+                driver = new EdgeDriver(edgeOptions);
                 break;
             default:
                 throw new IllegalArgumentException(
@@ -38,6 +42,30 @@ public final class DriverFactory {
                 ? fromSystem
                 : ConfigReader.get("browser", "chrome");
         return browser.trim().toLowerCase();
+    }
+
+    private static ChromeOptions resolveChromeOptions(){
+        ChromeOptions options = new ChromeOptions();
+        // Reads -Dheadless=true from Maven; defaults to false
+        boolean isHeadless = Boolean.parseBoolean(System.getProperty("headless", "false"));
+        if (isHeadless) {
+            options.addArguments("--headless=new");
+            options.addArguments("--no-sandbox");
+            options.addArguments("--disable-dev-shm-usage");
+        }
+        return options;
+    }
+
+    private static EdgeOptions resolveEdgeOptions(){
+        EdgeOptions options = new EdgeOptions();
+        // Reads -Dheadless=true from Maven; defaults to false
+        boolean isHeadless = Boolean.parseBoolean(System.getProperty("headless", "false"));
+        if (isHeadless) {
+            options.addArguments("--headless=new");
+            options.addArguments("--no-sandbox");
+            options.addArguments("--disable-dev-shm-usage");
+        }
+        return options;
     }
 
     public static WebDriver getDriver() {
