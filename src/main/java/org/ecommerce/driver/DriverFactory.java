@@ -1,5 +1,7 @@
 package org.ecommerce.driver;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.ecommerce.config.ConfigReader;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -10,7 +12,7 @@ import org.openqa.selenium.edge.EdgeOptions;
 public final class DriverFactory {
 
     private static final ThreadLocal<WebDriver> threadLocalDriver = new ThreadLocal<>();
-
+    private static final Logger logger = LogManager.getLogger(DriverFactory.class);
     private DriverFactory() {}
 
     public static void initDriver() {
@@ -53,6 +55,7 @@ public final class DriverFactory {
             options.addArguments("--no-sandbox");
             options.addArguments("--disable-dev-shm-usage");
         }
+        logger.info("Tests are running in Chrome in {} mode", isHeadless ? "headless" : "headed");
         return options;
     }
 
@@ -65,6 +68,7 @@ public final class DriverFactory {
             options.addArguments("--no-sandbox");
             options.addArguments("--disable-dev-shm-usage");
         }
+        logger.info("Tests are running in Edge in {} mode", isHeadless ? "headless" : "headed");
         return options;
     }
 
